@@ -1,3 +1,5 @@
+?? **Live Website & Pilot Signup:** https://github.io
+
 # DART: Deterministic Agent Flight Recorder & Policy Engine
 
 **DART** is an enterprise-grade agent observability, deterministic replay, and policy governance framework designed for regulated industries (fintech, healthcare, legal, and insurance). 
@@ -93,3 +95,4 @@ Run the full Rust test suite across the workspace:
 ```bash
 cargo test --workspace
 ```
+
