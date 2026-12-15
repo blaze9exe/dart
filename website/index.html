@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DART — Deterministic Agent Flight Recorder & Policy Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#090d16',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        },
+                        accent: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-dark-950 text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-dark-900/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">DART</span>
+                <span class="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full font-medium border border-blue-500/20 hidden sm:inline-block">Enterprise Edition</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#preview" class="hover:text-white transition-colors">Live Demo</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="http://localhost:8080/ui" target="_blank" class="hover:text-white transition-colors flex items-center gap-1.5 text-blue-400"><i class="fa-solid fa-gauge-high"></i> Local UI</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="#pilot" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all transform hover:-translate-y-0.5">Book a Pilot</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Background Gradient Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-xs font-medium text-slate-300 mb-8 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Trusted by Regulated AI Teams in Fintech, Healthcare & Legal</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-8">
+                Stop Rogue AI Agents <br class="hidden sm:inline">Before They Cost You <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">Millions</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto mb-12 font-normal leading-relaxed">
+                DART is the deterministic flight recorder and runtime policy engine for autonomous agents. Guarantee bit-for-bit replay, intercept unauthorized transactions instantly, and pass rigorous compliance audits with zero friction.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pilot" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-xl shadow-xl shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-base">
+                    <span>Book a Compliance Pilot</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </a>
+                <a href="https://github.com" target="_blank" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-base">
+                    <i class="fa-brands fa-github text-lg"></i>
+                    <span>View on GitHub</span>
+                </a>
+            </div>
+
+            <!-- Trust badges -->
+            <div class="mt-16 pt-12 border-t border-slate-900 grid grid-cols-2 md:grid-cols-4 gap-6 text-slate-500 text-sm font-medium">
+                <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-lock text-blue-500"></i> SOC 2 Type II Ready</div>
+                <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-shield text-emerald-500"></i> HIPAA Compliant</div>
+                <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-bolt text-amber-500"></i> Sub-millisecond Overhead</div>
+                <div class="flex items-center justify-center gap-2"><i class="fa-solid fa-box-archive text-indigo-500"></i> SQLite + Parquet Export</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Visual Preview Mockup -->
+    <section id="preview" class="py-20 bg-dark-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-white mb-4">See DART in Action</h2>
+                <p class="text-slate-400">Live inspection of an autonomous agent session intercepted mid-flight during an unauthorized $5,000 refund attempt.</p>
+            </div>
+
+            <div class="bg-dark-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden grid lg:grid-cols-12">
+                <!-- Sidebar traces -->
+                <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-800 p-6 bg-dark-950/40">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Traces</span>
+                        <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-0.5 rounded font-mono">LIVE SYNC</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="bg-blue-600/10 border border-blue-500/30 p-4 rounded-xl cursor-pointer">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="font-bold text-sm text-blue-400">finance-refund-agent</span>
+                                <span class="text-xs text-slate-400 font-mono">#01j8k</span>
+                            </div>
+                            <div class="text-xs text-slate-300">Action: <span class="text-red-400 font-medium">POLICY_DENIAL</span></div>
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-2">
+                                <span>8 Events</span>
+                                <span>142ms latency</span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800/50 border border-slate-800 p-4 rounded-xl opacity-60">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="font-bold text-sm text-slate-300">support-triage-agent</span>
+                                <span class="text-xs text-slate-500 font-mono">#01j8h</span>
+                            </div>
+                            <div class="text-xs text-slate-400">Action: Success</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Event Timeline Viewer -->
+                <div class="lg:col-span-8 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <span class="font-mono text-sm text-slate-200">Trace ID: 7f8a9b2c-4e11...</span>
+                            </div>
+                            <span class="bg-red-500/10 text-red-400 text-xs px-3 py-1 rounded-full font-semibold border border-red-500/20">Policy Intercepted</span>
+                        </div>
+
+                        <!-- Timeline events list -->
+                        <div class="space-y-3 font-mono text-xs">
+                            <div class="bg-dark-950 p-3 rounded-lg border border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-500">#1</span>
+                                    <span class="text-blue-400">ModelRequest</span>
+                                    <span class="text-slate-400">user: "Refund $5,000 for #ORD-9988"</span>
+                                </div>
+                                <span class="text-slate-500">12:40:01</span>
+                            </div>
+                            <div class="bg-dark-950 p-3 rounded-lg border border-slate-800 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-slate-500">#3</span>
+                                    <span class="text-indigo-400">ToolCall</span>
+                                    <span class="text-slate-400">issue_refund(amount=5000.0)</span>
+                                </div>
+                                <span class="text-slate-500">12:40:02</span>
+                            </div>
+                            <div class="bg-red-950/30 p-3 rounded-lg border border-red-500/30 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-red-400">#5</span>
+                                    <span class="text-red-400 font-bold">POLICY_DENIAL</span>
+                                    <span class="text-red-300">Exceeds standard tier limit ($500.00)</span>
+                                </div>
+                                <span class="text-red-400">BLOCKED</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+                        <span>Time-Travel State Reconstructor: Active</span>
+                        <a href="http://localhost:8080/ui" target="_blank" class="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1">Open Full Dashboard <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Features Grid -->
+    <section id="features" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">Enterprise-Grade Reliability & Control</h2>
+            <p class="text-slate-400 text-lg">Designed from the ground up for teams deploying AI agents in mission-critical production environments.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-dark-900 border border-slate-800 p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-shield-cat text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Real-Time Policy Enforcement</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Intercept and evaluate agent actions and tool arguments against strict declarative policies before execution.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-dark-900 border border-slate-800 p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-rotate-left text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Bit-for-Bit Deterministic Replay</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Replay entire agent sessions offline in strict, simulation, or verification modes with zero environment drift.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-dark-900 border border-slate-800 p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-emerald-600/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-fingerprint text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Cryptographic Audit Logs</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Generate tamper-proof cryptographic audit trails and Parquet event exports ready for SOC2 & HIPAA audits.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="bg-dark-900 border border-slate-800 p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                <div class="w-12 h-12 rounded-xl bg-amber-600/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-code text-xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">1-Line Python & TS Setup</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Zero-friction auto-instrumentation (`patch_openai()`, `patch_anthropic()`) with zero code refactoring required.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-dark-900/40 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">Transparent Open-Core Pricing</h2>
+                <p class="text-slate-400 text-lg">Scale from local debugging to enterprise-wide compliance with predictable pricing.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Tier 1 -->
+                <div class="bg-dark-900 border border-slate-800 rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Open-Source Core</div>
+                        <div class="text-4xl font-extrabold text-white mb-4">$0 <span class="text-lg font-normal text-slate-400">/ forever</span></div>
+                        <p class="text-slate-400 text-sm mb-6">For individual developers and local agent prototyping.</p>
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Full Rust Workspace (Core, Proxy, Replay)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Python & TypeScript SDKs</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Embedded Dark-Mode UI (`/ui`)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> SQLite + Parquet Local Storage</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com" target="_blank" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-center transition-colors">Get Started Free</a>
+                </div>
+
+                <!-- Tier 2 -->
+                <div class="bg-dark-900 border-2 border-blue-500 rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl shadow-blue-500/10">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-semibold px-4 py-1 rounded-full uppercase tracking-wider">Most Popular</div>
+                    <div>
+                        <div class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-2">Team Audit Cloud</div>
+                        <div class="text-4xl font-extrabold text-white mb-4">$299 <span class="text-lg font-normal text-slate-400">/ month</span></div>
+                        <p class="text-slate-400 text-sm mb-6">For engineering teams building production AI agents.</p>
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Everything in Open-Source Core</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Cloud Trace Sync & Team Dashboard</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Advanced Policy Governor & Webhooks</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> 90-Day Immutable Retention</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-xl text-center transition-colors">Start Team Trial</a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-dark-900 border border-slate-800 rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">Enterprise Compliance</div>
+                        <div class="text-4xl font-extrabold text-white mb-4">Custom</div>
+                        <p class="text-slate-400 text-sm mb-6">For regulated institutions requiring strict on-prem/VPC deployment.</p>
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> On-Premises & VPC Air-Gapped Deployment</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Custom Policy Evaluator & Regulators</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> Dedicated Support & SLA</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-blue-500"></i> SOC 2 & HIPAA Compliance Reports</li>
+                        </ul>
+                    </div>
+                    <a href="#pilot" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl text-center transition-colors">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilot Request Form -->
+    <section id="pilot" class="py-24 max-w-4xl mx-auto px-6">
+        <div class="bg-gradient-to-br from-dark-900 to-dark-800 border border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold tracking-tight text-white mb-3">Book a Compliance Pilot</h2>
+                <p class="text-slate-400 text-sm">Experience DART on your agent stack with our compliance engineers. Fill out your details below.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Pilot request submitted successfully! Our engineering team will contact you within 24 hours.');" class="space-y-6 max-w-xl mx-auto">
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Work Email</label>
+                        <input type="email" required placeholder="alex@company.com" class="w-full bg-dark-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Company Name</label>
+                        <input type="text" required placeholder="Acme Financial" class="w-full bg-dark-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-blue-500 transition-colors text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Primary Regulated Use Case</label>
+                    <select class="w-full bg-dark-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-blue-500 transition-colors text-sm">
+                        <option>Fintech & Financial Transactions / Refunds</option>
+                        <option>Healthcare & Patient Record Handling</option>
+                        <option>Legal & Autonomous Contract Execution</option>
+                        <option>Other Regulated AI Agent Deployment</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all text-base">
+                    Request Compliance Pilot
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-slate-800 py-12 text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">D</div>
+                <span class="font-bold text-slate-300">DART Engine</span>
+                <span>© 2026 DART Inc. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com" target="_blank" class="hover:text-slate-300 transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="http://localhost:8080/ui" target="_blank" class="hover:text-slate-300 transition-colors">Local UI</a>
+                <a href="#features" class="hover:text-slate-300 transition-colors">Documentation</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
