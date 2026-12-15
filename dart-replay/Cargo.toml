@@ -1,0 +1,19 @@
+[package]
+name = "dart-replay"
+version = "0.1.0"
+edition = "2021"
+description = "Deterministic replay and time-travel engine for DART"
+
+[dependencies]
+dart-core = { path = "../dart-core" }
+tokio = { workspace = true, features = ["full"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+arrow = { workspace = true }
+parquet = { workspace = true }
+sqlx = { workspace = true }

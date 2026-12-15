@@ -1,0 +1,22 @@
+[package]
+name = "dart-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core types, trace format, and schema for DART"
+
+[dependencies]
+sqlx = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+url = { workspace = true }
+bincode = { workspace = true }
+bytes = { workspace = true }
+arrow = { workspace = true }
+parquet = { workspace = true }
+dashmap = { workspace = true }
+parking_lot = { workspace = true }

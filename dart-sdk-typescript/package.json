@@ -1,0 +1,14 @@
+{
+  "name": "dart-sdk-typescript",
+  "version": "0.1.0",
+  "description": "TypeScript client SDK and middleware for DART",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/test.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

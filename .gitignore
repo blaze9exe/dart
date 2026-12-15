@@ -1,0 +1,13 @@
+/target
+*.db
+*.db-shm
+*.db-wal
+*.parquet
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+node_modules/
+.env
+.DS_Store

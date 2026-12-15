@@ -1,0 +1,47 @@
+[package]
+name = "dart-proxy"
+version = "0.1.0"
+edition = "2021"
+description = "DART Capture Proxy - OpenAI-compatible proxy that records all traffic"
+
+[dependencies]
+hex = "0.4"
+arrow = { workspace = true }
+parquet = { workspace = true }
+ring = { workspace = true }
+dart-core = { path = "../dart-core" }
+dart-replay = { path = "../dart-replay" }
+tokio = { workspace = true, features = ["full"] }
+serde = { workspace = true, features = ["derive"] }
+
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+url = { workspace = true }
+reqwest = { workspace = true, features = ["json", "rustls-tls", "stream", "cookies"] }
+axum = { workspace = true, features = ["json", "multipart"] }
+tower = { workspace = true, features = ["limit", "timeout"] }
+http = { workspace = true }
+http-body = { workspace = true }
+hyper = { workspace = true, features = ["full"] }
+hyper-util = { workspace = true, features = ["full"] }
+sqlx = { workspace = true, features = ["runtime-tokio-rustls", "sqlite", "chrono", "uuid", "json", "migrate"] }
+rusqlite = { workspace = true, features = ["bundled", "serde_json", "chrono", "uuid"] }
+bytes = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+clap = { workspace = true, features = ["derive", "env"] }
+indicatif = { workspace = true }
+console = { workspace = true }
+
+[dev-dependencies]
+tempfile = "3.10"
+dart-replay = { path = "../dart-replay" }
+
