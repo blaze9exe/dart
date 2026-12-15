@@ -1,4 +1,4 @@
-?? **Live Website & Pilot Signup:** https://github.io
+🌐 **Live Website & Pilot Signup:** [https://blaze9exe.github.io/dart/](https://blaze9exe.github.io/dart/)
 
 # DART: Deterministic Agent Flight Recorder & Policy Engine
 
