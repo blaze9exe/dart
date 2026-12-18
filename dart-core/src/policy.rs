@@ -302,8 +302,64 @@ impl Policy {
             ConditionExpr::TimeBetween { start, end } => {
                 context.timestamp >= *start && context.timestamp <= *end
             }
-            _ => true,
+            ConditionExpr::Matches { var, pattern } => {
+                if let Some(val) = context.variables.get(var).and_then(|v| v.as_str()) {
+                    if let Ok(re) = regex::Regex::new(pattern) {
+                        re.is_match(val)
+                    } else {
+                        false
+                    }
+                } else {
+                    false
+                }
+            }
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_policy_regex_and_numeric_conditions() {
+        let policy = Policy {
+            version: "1.0".to_string(),
+            statements: vec![Statement {
+                sid: "stmt-1".to_string(),
+                effect: Effect::Allow,
+                principal: Principal::Any,
+                action: Action::ToolCall { name: "transfer".to_string() },
+                resource: Resource::Any,
+                condition: Some(Condition {
+                    all: vec![
+                        ConditionExpr::Matches { var: "account".to_string(), pattern: "^ACC-[0-9]{4}$".to_string() },
+                        ConditionExpr::Lt { var: "amount".to_string(), value: 5000.0 },
+                    ],
+                    any: vec![],
+                }),
+                obligations: vec![],
+            }],
+        };
+
+        let mut ctx = PolicyContext {
+            agent_id: "agent-1".to_string(),
+            session_id: "sess-1".to_string(),
+            trace_id: "trace-1".to_string(),
+            ..Default::default()
+        };
+        ctx.variables.insert("account".to_string(), serde_json::json!("ACC-1234"));
+        ctx.variables.insert("amount".to_string(), serde_json::json!(2500.0));
+
+        let decision = policy.evaluate(
+            &Action::ToolCall { name: "transfer".to_string() },
+            &Resource::Any,
+            &ctx
+        );
+
+        assert!(decision.allowed);
+        assert_eq!(decision.matched_statements, vec!["stmt-1".to_string()]);
+    }
+}
+
 

@@ -45,6 +45,7 @@ console = "0.15"
 
 # Crypto/Identity
 ring = "0.17"
+regex = "1.10"
 
 # Utils
 bytes = "1.5"
