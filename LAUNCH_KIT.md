@@ -6,7 +6,7 @@ Use this kit to instantly share DAFRAP across developer communities, hacker foru
 
 ## 1. Hacker News ("Show HN")
 * **Best time to post:** Tuesday or Wednesday between 8:00 AM – 10:00 AM EST.
-* **URL:** `https://github.com/blaze9exe/dart` (or your landing page `https://blaze9exe.github.io/dart/`)
+* **URL:** `https://github.com/blaze9exe/dafrp` (or your landing page `https://blaze9exe.github.io/dafrp/`)
 * **Title:** `Show HN: DAFRAP – Deterministic agent flight recorder and policy engine in Rust`
 
 **Body / First Comment:**
@@ -20,8 +20,8 @@ Use this kit to instantly share DAFRAP across developer communities, hacker foru
 > 
 > Written in Rust, open source (MIT), and includes Python & TypeScript client SDKs with zero-friction auto-instrumentation.
 > 
-> GitHub: https://github.com/blaze9exe/dart
-> Live Demo: https://blaze9exe.github.io/dart/
+> GitHub: https://github.com/blaze9exe/dafrp
+> Live Demo: https://blaze9exe.github.io/dafrp/
 > 
 > I’d love your feedback on the architecture, storage engine, or agent replay mechanics!
 
@@ -48,8 +48,8 @@ Use this kit to instantly share DAFRAP across developer communities, hacker foru
 > python examples/demo_agent.py
 > ```
 > 
-> Check it out on GitHub: [https://github.com/blaze9exe/dart](https://github.com/blaze9exe/dart)
-> Live website / pilot form: [https://blaze9exe.github.io/dart/](https://blaze9exe.github.io/dart/)
+> Check it out on GitHub: [https://github.com/blaze9exe/dafrp](https://github.com/blaze9exe/dafrp)
+> Live website / pilot form: [https://blaze9exe.github.io/dafrp/](https://blaze9exe.github.io/dafrp/)
 > 
 > Feedback, issues, and PRs are extremely welcome!
 
@@ -66,7 +66,7 @@ Use this kit to instantly share DAFRAP across developer communities, hacker foru
 > 2. **Policy Enforcement**: Intercepts and blocks dangerous tool calls (e.g. unauthorized financial transactions) in real-time.
 > 3. **Time-Travel Replay**: Reconstruct agent execution step-by-step to debug failures.
 > 
-> Open source (MIT): [https://github.com/blaze9exe/dart](https://github.com/blaze9exe/dart)
+> Open source (MIT): [https://github.com/blaze9exe/dafrp](https://github.com/blaze9exe/dafrp)
 > Try the demo: `python examples/demo_agent.py`
 
 ---
@@ -95,7 +95,7 @@ Use this kit to instantly share DAFRAP across developer communities, hacker foru
 > 5/6 Python & TypeScript SDKs included with zero-friction auto-instrumentation (`patch_openai()`, `patch_anthropic()`).
 > 
 > 6/6 Check out the open-source repo (MIT) and live demo:
-> GitHub: https://github.com/blaze9exe/dart
-> Live Demo: https://blaze9exe.github.io/dart/
+> GitHub: https://github.com/blaze9exe/dafrp
+> Live Demo: https://blaze9exe.github.io/dafrp/
 > 
 > Star the repo if you want safer, auditable AI agents! ⭐

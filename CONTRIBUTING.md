@@ -1,6 +1,6 @@
-# Contributing to DART
+# Contributing to DAFRAP
 
-First off, thank you for your interest in **DART**! We appreciate contributions from the open-source community to make AI agents safer, auditable, and deterministic.
+First off, thank you for your interest in **DAFRAP**! We appreciate contributions from the open-source community to make AI agents safer, auditable, and deterministic.
 
 ## Code of Conduct
 By participating, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -16,8 +16,8 @@ By participating, you are expected to uphold our [Code of Conduct](CODE_OF_CONDU
 
 ### Cloning and Building
 ```bash
-git clone https://github.com/blaze9exe/dart.git
-cd dart
+git clone https://github.com/blaze9exe/dafrp.git
+cd dafrp
 cargo build --workspace
 ```
 

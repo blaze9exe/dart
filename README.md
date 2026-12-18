@@ -1,9 +1,9 @@
-[![GitHub release](https://img.shields.io/github/v/release/blaze9exe/dart?include_prereleases&style=flat-square)](https://github.com/blaze9exe/dart/releases)
+[![GitHub release](https://img.shields.io/github/v/release/blaze9exe/dafrp?include_prereleases&style=flat-square)](https://github.com/blaze9exe/dafrp/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
-[![Live Demo & Landing Page](https://img.shields.io/badge/demo-live-success?style=flat-square)](https://blaze9exe.github.io/dart/)
+[![Live Demo & Landing Page](https://img.shields.io/badge/demo-live-success?style=flat-square)](https://blaze9exe.github.io/dafrp/)
 [![Rust](https://img.shields.io/badge/rust-stable-orange?style=flat-square)](https://www.rust-lang.org/)
 
-🌐 **Live Website & Pilot Signup:** [https://blaze9exe.github.io/dart/](https://blaze9exe.github.io/dart/)
+🌐 **Live Website & Pilot Signup:** [https://blaze9exe.github.io/dafrp/](https://blaze9exe.github.io/dafrp/)
 
 # DAFRAP: Deterministic Agent Flight Recorder & Policy Engine
 
