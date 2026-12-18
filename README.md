@@ -5,11 +5,11 @@
 
 🌐 **Live Website & Pilot Signup:** [https://blaze9exe.github.io/dart/](https://blaze9exe.github.io/dart/)
 
-# DART: Deterministic Agent Flight Recorder & Policy Engine
+# DAFRAP: Deterministic Agent Flight Recorder & Policy Engine
 
-**DART** is an enterprise-grade agent observability, deterministic replay, and policy governance framework designed for regulated industries (fintech, healthcare, legal, and insurance). 
+**DAFRAP** is an enterprise-grade agent observability, deterministic replay, and policy governance framework designed for regulated industries (fintech, healthcare, legal, and insurance). 
 
-When autonomous AI agents make financial transactions, access customer records, or execute complex multi-step tool calls, traditional logging falls short. DART acts as an immutable **Flight Recorder & Policy Governor** for AI agents, guaranteeing complete auditability, bit-for-bit deterministic replay, and real-time security enforcement.
+When autonomous AI agents make financial transactions, access customer records, or execute complex multi-step tool calls, traditional logging falls short. DAFRAP acts as an immutable **Flight Recorder & Policy Governor** for AI agents, guaranteeing complete auditability, bit-for-bit deterministic replay, and real-time security enforcement.
 
 ---
 
@@ -50,14 +50,14 @@ When autonomous AI agents make financial transactions, access customer records, 
 
 ## ⚡ 30-Second Quickstart
 
-### 1. Start the DART Proxy & Embedded UI
+### 1. Start the DAFRAP Proxy & Embedded UI
 ```bash
 cargo run --bin dart-proxy
 ```
 *The capture proxy and interactive dashboard are now running at `http://localhost:8080`.*
 
 ### 2. Run the Self-Contained Demo Agent
-Simulate a customer support & finance agent attempting an unauthorized $5,000 refund, which is intercepted and denied by the DART policy engine:
+Simulate a customer support & finance agent attempting an unauthorized $5,000 refund, which is intercepted and denied by the DAFRAP policy engine:
 ```bash
 python examples/demo_agent.py
 ```

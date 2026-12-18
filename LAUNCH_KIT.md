@@ -1,18 +1,18 @@
-# 🚀 DART Launch Kit: Copy-Paste Promotion Playbook
+# 🚀 DAFRAP Launch Kit: Copy-Paste Promotion Playbook
 
-Use this kit to instantly share DART across developer communities, hacker forums, and social media to drive your first GitHub stars, forks, and feedback.
+Use this kit to instantly share DAFRAP across developer communities, hacker forums, and social media to drive your first GitHub stars, forks, and feedback.
 
 ---
 
 ## 1. Hacker News ("Show HN")
 * **Best time to post:** Tuesday or Wednesday between 8:00 AM – 10:00 AM EST.
 * **URL:** `https://github.com/blaze9exe/dart` (or your landing page `https://blaze9exe.github.io/dart/`)
-* **Title:** `Show HN: DART – Deterministic agent flight recorder and policy engine in Rust`
+* **Title:** `Show HN: DAFRAP – Deterministic agent flight recorder and policy engine in Rust`
 
 **Body / First Comment:**
-> Hey HN! I built **DART** because autonomous AI agents in fintech, healthcare, and enterprise workflows need more than just standard JSON logs when things go wrong—they need bit-for-bit deterministic replay, immutable audit trails, and real-time security policy enforcement.
+> Hey HN! I built **DAFRAP** because autonomous AI agents in fintech, healthcare, and enterprise workflows need more than just standard JSON logs when things go wrong—they need bit-for-bit deterministic replay, immutable audit trails, and real-time security policy enforcement.
 > 
-> DART provides:
+> DAFRAP provides:
 > - **Enterprise Flight Recorder (`dart-proxy`)**: Zero-friction Axum proxy supporting OpenAI/Anthropic SDKs with dual SQLite + Apache Parquet storage.
 > - **Deterministic Replay (`dart-replay`)**: Time-travel debugging, cursor navigation, and cryptographic determinism auditing.
 > - **Real-Time Policy Governance (`dart-core`)**: Blocks unauthorized actions (e.g. stopping an unauthorized $5,000 refund) before execution.
