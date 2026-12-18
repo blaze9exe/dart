@@ -22,3 +22,7 @@ uuid = { workspace = true }
 chrono = { workspace = true }
 sqlx = { workspace = true, features = ["runtime-tokio-rustls", "sqlite", "chrono", "uuid", "json", "migrate"] }
 hex = "0.4"
+
+[[bin]]
+name = "dafrap"
+path = "src/main.rs"

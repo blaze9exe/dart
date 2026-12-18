@@ -6,7 +6,7 @@ use dart_core::{Result, DartError, TraceId};
 use dart_replay::{ReplayEngine, ReplayMode};
 
 #[derive(Parser, Debug)]
-#[command(name = "dart", version, about = "DART: Deterministic Agent Replay & Time-Travel for AI Agents")]
+#[command(name = "dafrap", version, about = "DAFRAP: Deterministic Agent Flight Recorder & Policy Engine")]
 struct Cli {
     #[arg(short, long, default_value = "info")]
     log_level: String,
