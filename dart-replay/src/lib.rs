@@ -1,5 +1,7 @@
 //! DART Replay Engine — Deterministic replay, time-travel, and state branching
 
+pub mod semantic;
+
 use dart_core::{Result, DartError, Trace, Event, EventSeq, EventKind, EventPayload, ModelRequest, ModelResponse, ToolCall, ToolResult, Checkpoint, StateChange};
 use std::sync::Arc;
 use std::collections::{HashMap, BTreeMap};

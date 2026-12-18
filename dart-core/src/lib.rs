@@ -8,6 +8,8 @@ pub mod event;
 pub mod schema;
 pub mod policy;
 pub use policy::*;
+pub mod zk_proof;
+pub mod anomaly;
 pub mod error;
 
 pub use trace::{Trace, TraceHeader, TraceMetadata, SessionId, TraceId, AgentInfo, RuntimeInfo};
